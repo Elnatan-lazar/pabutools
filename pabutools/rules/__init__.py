@@ -7,6 +7,7 @@ The rules implemented are:
 * The greedy approximation of the utilitarian welfare maximiser: :py:func:`~pabutools.rules.greedywelfare.greedy_utilitarian_welfare`
 * The method of equal shares: :py:func:`~pabutools.rules.mes.method_of_equal_shares`
 * The sequential Phragmén rule: :py:func:`~pabutools.rules.phragmen.sequential_phragmen`
+* The adaptive method of equal shares (AMES): :py:func:`~pabutools.rules.ames.adaptive_method_of_equal_shares`
 
 Given that some rules may not be used up the budget as much as possible (notably the method of equal shares and the
 sequential Phragmén rule), we also implement methods to make the outcome exhaustive. Specifically, we implemented:
@@ -59,6 +60,10 @@ from pabutools.rules.ees_addopt import (
     add_opt,
     EESAllocationDetails,
 )
+from pabutools.rules.ames import (
+    adaptive_method_of_equal_shares,
+    AMESAllocationDetails,
+)
 
 __all__ = [
     "completion_by_rule_combination",
@@ -93,4 +98,6 @@ __all__ = [
     "greedy_project_change",
     "add_opt",
     "EESAllocationDetails",
+    "adaptive_method_of_equal_shares",
+    "AMESAllocationDetails",
 ]
