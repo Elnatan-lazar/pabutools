@@ -96,8 +96,6 @@ def check_equal_shares_solution(
     * Priceable: X_i <= b/n for every voter i.
     * Equal shares: all the voters who pay for the same project pay the same amount.
 
-    (בעברית: בודקת שהפתרון ההתחלתי חוקי, ואם לא - זורקת ValueError.)
-
     Raises
     ------
         ValueError
@@ -190,8 +188,6 @@ def can_afford(
     With ``priority`` (the tie-consistent variant, Section 4.1): kappa_{i,p}(X) >= share, where
     kappa_{i,p}(X) = max{kappa_i(X), max{x_{i,p'} : p > p', p' in W}}. That is, the voter may also give
     up a project p' with a load EQUAL to the share, if p' has a lower priority than ``project``.
-
-    (בעברית: האם המצביע יכול לשלם share - מהיתרה בארנק, או ע"י ויתור על פרויקט שהוא משלם עליו יותר.)
 
     Examples
     --------
@@ -451,9 +447,8 @@ def adaptive_method_of_equal_shares(
     voters give up a more expensive project for it, until the solution is stable.
     A stable solution satisfies EJR, and the returned payments allow to verify it quickly.
 
-    (בעברית: האלגוריתם מתחיל מפתרון חלקים-שווים, וכל עוד הפתרון לא יציב הוא מממן את
-    הפרויקט שאפשר לקנות במחיר-לראש הנמוך ביותר. מצביע יכול לשלם q אם נשאר לו q בארנק,
-    או אם הוא משלם כרגע יותר מ-q על פרויקט אחר - ואז הוא מוותר על הפרויקט ההוא.)
+    A voter can pay q if q remains in his wallet, or if he currently pays more than q
+    for another project; in the second case, he gives up that project.
 
     Outline of the implementation (Algorithm 1 of the paper, with the helper functions of this module):
 
